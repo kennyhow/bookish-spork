@@ -1,0 +1,142 @@
+@import "tailwindcss";
+
+/* Design Tokens */
+:root {
+  /* Colors - Light mode */
+  --bg-primary: #fafafa;
+  --bg-secondary: #ffffff;
+  --text-primary: #1a1a1a;
+  --text-secondary: #666666;
+  --text-muted: #999999;
+  --accent: #2563eb;
+  --accent-hover: #1d4ed8;
+  --border: #e5e5e5;
+  --line-green: #25d366;
+  
+  /* Typography */
+  --font-japanese: var(--font-noto-serif-jp), "Hiragino Mincho ProN", "Yu Mincho", serif;
+  --font-ui: var(--font-inter), "Hiragino Sans", "Yu Gothic", system-ui, sans-serif;
+  
+  /* Spacing */
+  --content-max-width: 680px;
+}
+
+/* Base styles */
+html {
+  font-family: var(--font-ui);
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+}
+
+/* Japanese text styling */
+.font-japanese {
+  font-family: var(--font-japanese);
+}
+
+/* Reading-optimized text */
+.reading-text {
+  font-family: var(--font-japanese);
+  font-size: 1.25rem;
+  line-height: 2;
+  letter-spacing: 0.02em;
+}
+
+/* Furigana styling */
+ruby rt {
+  font-size: 0.5em;
+  color: var(--text-secondary);
+}
+
+/* Content container */
+.content-container {
+  max-width: var(--content-max-width);
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+@media (min-width: 640px) {
+  .content-container {
+    padding: 0 2rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .content-container {
+    padding: 0 4rem;
+  }
+}
+
+/* Section divider */
+.section-divider {
+  text-align: center;
+  margin: 2rem 0;
+  color: var(--text-muted);
+  letter-spacing: 0.5em;
+}
+
+/* LINE message styling */
+.line-bubble {
+  max-width: 80%;
+  padding: 0.75rem 1rem;
+  border-radius: 1rem;
+  position: relative;
+}
+
+.line-bubble.received {
+  background-color: #ffffff;
+  border: 1px solid var(--border);
+  margin-right: auto;
+  border-bottom-left-radius: 0.25rem;
+}
+
+.line-bubble.sent {
+  background-color: var(--line-green);
+  color: white;
+  margin-left: auto;
+  border-bottom-right-radius: 0.25rem;
+}
+
+/* Diary container */
+.diary-container {
+  background-color: #fefcf3;
+  border: 1px solid #e8e4d9;
+  border-radius: 0.5rem;
+  padding: 1.5rem;
+  font-family: var(--font-japanese);
+}
+
+/* Notice board styling */
+.notice-container {
+  background-color: #fff8e1;
+  border: 2px solid #ffcc02;
+  border-radius: 0.25rem;
+  padding: 1.5rem;
+}
+
+/* Smooth transitions */
+@media (prefers-reduced-motion: no-preference) {
+  a, button {
+    transition: opacity 0.15s ease, transform 0.15s ease;
+  }
+  
+  a:hover, button:hover {
+    opacity: 0.8;
+  }
+  
+  a:active, button:active {
+    transform: scale(0.98);
+  }
+}
+
+/* Focus styles for accessibility */
+a:focus-visible, button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Scroll behavior */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
