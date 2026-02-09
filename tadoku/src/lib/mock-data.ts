@@ -55,7 +55,7 @@ export const mockDailyContent: DailyContent = {
     characterFeatured: "protagonist",
     sections: [
       { id: "s1", title: "朝", text: "朝、目が覚めると..." },
-      { id: "s2", title: "昼", title: "昼", text: "お昼は、朝日カフェで..." },
+      { id: "s2", title: "昼", text: "お昼は、朝日カフェで..." },
       { id: "s3", title: "夜", text: "仕事が終わって..." },
     ],
   },
